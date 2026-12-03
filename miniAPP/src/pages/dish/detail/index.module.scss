@@ -1,0 +1,297 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 92px;
+}
+
+.loading {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loadingText {
+  font-size: 12px;
+  color: $color-text-placeholder;
+}
+
+.backLink {
+  margin-top: 14px;
+  font-size: 12px;
+  color: $color-primary;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: $color-primary-soft;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.heroFallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #43604c, #1b2f24);
+}
+
+.heroMask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 110px;
+  background: linear-gradient(180deg, rgba(22, 36, 28, 0.42), rgba(22, 36, 28, 0));
+}
+
+.back {
+  position: absolute;
+  left: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(22, 36, 28, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pressed {
+  opacity: 0.82;
+}
+
+.backArrow {
+  font-size: 22px;
+  line-height: 1;
+  color: $color-text-inverse;
+  margin-top: -2px;
+}
+
+.sheet {
+  position: relative;
+  margin-top: -26px;
+  padding: 24px 22px 28px;
+  border-radius: 26px 26px 0 0;
+  background: $color-bg-page;
+}
+
+.title {
+  display: block;
+  font-family: $font-serif;
+  font-size: 25px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.metaItem {
+  font-size: 10px;
+  color: $color-text-tertiary;
+  letter-spacing: 0.5px;
+}
+
+.metaDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: $color-text-placeholder;
+  margin: 0 8px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.chip {
+  font-size: 10px;
+  color: $color-text-secondary;
+  background: $color-bg-card;
+  border: 1px solid $color-line-soft;
+  border-radius: $radius-pill;
+  padding: 5px 12px;
+  margin: 0 8px 8px 0;
+}
+
+.chipTomato {
+  color: $color-accent;
+  background: $color-accent-soft;
+  border-color: transparent;
+}
+
+.intro {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: $color-text-secondary;
+  letter-spacing: 0.3px;
+}
+
+.sec {
+  margin-top: 26px;
+}
+
+.secHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.secTitle {
+  font-family: $font-serif;
+  font-size: 16px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.secCount {
+  font-size: 10px;
+  color: $color-text-placeholder;
+  letter-spacing: 1px;
+}
+
+.ing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid $color-line-soft;
+}
+
+.ingLeft {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $color-amber;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.ingName {
+  font-size: 13px;
+  color: $color-text-primary;
+}
+
+.season {
+  margin-left: 8px;
+  font-size: 9px;
+  color: $color-text-tertiary;
+  border: 1px solid $color-border;
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+
+.ingQty {
+  font-size: 11px;
+  color: $color-text-tertiary;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid $color-line-soft;
+}
+
+.stepNo {
+  font-family: $font-serif;
+  font-size: 15px;
+  font-weight: $font-weight-bold;
+  color: $color-accent;
+  width: 34px;
+  flex-shrink: 0;
+}
+
+.stepText {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.9;
+  color: $color-text-secondary;
+}
+
+.emptyText {
+  display: block;
+  padding: 10px 0;
+  font-size: 11px;
+  color: $color-text-placeholder;
+}
+
+.actionbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(247, 242, 231, 0.94);
+  border-top: 1px solid $color-line-soft;
+  backdrop-filter: blur(10px);
+}
+
+.favBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.favIcon {
+  font-size: 20px;
+  color: $color-text-secondary;
+}
+
+.addBtn {
+  flex: 1;
+  height: 48px;
+  border-radius: 14px;
+  background: $color-accent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(207, 70, 41, 0.26);
+
+  &.addBtnBusy {
+    opacity: 0.6;
+  }
+}
+
+.addBtnPressed {
+  opacity: 0.88;
+}
+
+.addText {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: $color-text-inverse;
+}

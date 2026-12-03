@@ -1,0 +1,267 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 96px;
+}
+
+.loading {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.loadingText {
+  font-size: 11px;
+  color: $color-text-placeholder;
+}
+
+.content {
+  padding: 10px 22px 0;
+}
+
+.head {
+  margin-top: 6px;
+}
+
+.heading {
+  display: block;
+  font-family: $font-serif;
+  font-size: 26px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+}
+
+.headSub {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: $color-text-tertiary;
+}
+
+.progress {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2e4a3a 0%, #1b2f24 100%);
+  box-shadow: 0 10px 26px rgba(27, 47, 36, 0.28);
+}
+
+.progressTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progressEyebrow {
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: rgba(247, 242, 231, 0.5);
+}
+
+.progressTotal {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(247, 242, 231, 0.6);
+}
+
+.progressNumRow {
+  display: flex;
+  align-items: baseline;
+  margin-top: 10px;
+}
+
+.progressNum {
+  font-family: $font-serif;
+  font-size: 30px;
+  font-weight: $font-weight-bold;
+  color: $color-text-inverse;
+}
+
+.progressNumSub {
+  font-size: 12px;
+  color: rgba(247, 242, 231, 0.7);
+  margin-left: 4px;
+}
+
+.bar {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(247, 242, 231, 0.16);
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 3px;
+  background: $color-accent;
+  transition: width 0.3s ease;
+}
+
+.progressTip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.progressLeft {
+  font-size: 10px;
+  color: rgba(247, 242, 231, 0.75);
+}
+
+.progressRight {
+  font-size: 9px;
+  color: rgba(247, 242, 231, 0.5);
+}
+
+.list {
+  margin-top: 12px;
+}
+
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 16px 0 4px;
+}
+
+.groupName {
+  font-family: $font-serif;
+  font-size: 14px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.groupEn {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: $color-text-placeholder;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid $color-line-soft;
+}
+
+.box {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 1.5px solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.boxOn {
+  background: $color-primary;
+  border-color: $color-primary;
+}
+
+.tick {
+  font-size: 11px;
+  color: $color-text-inverse;
+}
+
+.itemName {
+  font-size: 13px;
+  color: $color-text-primary;
+  letter-spacing: 0.3px;
+}
+
+.itemDone .itemName {
+  color: $color-text-placeholder;
+  text-decoration: line-through;
+}
+
+.pantryTag {
+  margin-left: 8px;
+  font-size: 8px;
+  color: $color-amber;
+  background: $color-amber-soft;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+.itemHint {
+  margin-left: auto;
+  font-size: 9px;
+  color: $color-text-placeholder;
+  max-width: 42%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.footTip {
+  display: block;
+  margin-top: 20px;
+  font-size: 10px;
+  line-height: 1.9;
+  color: $color-text-placeholder;
+}
+
+.actionbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(247, 242, 231, 0.95);
+  border-top: 1px solid $color-line-soft;
+  backdrop-filter: blur(10px);
+}
+
+.shareBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shareIcon {
+  font-size: 17px;
+  color: $color-text-secondary;
+}
+
+.primaryBtn {
+  flex: 1;
+  height: 48px;
+  border-radius: 14px;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(46, 74, 58, 0.24);
+
+  &.busy {
+    opacity: 0.6;
+  }
+}
+
+.primaryPressed {
+  opacity: 0.88;
+}
+
+.pressed {
+  opacity: 0.82;
+}
+
+.primaryText {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: $color-text-inverse;
+}

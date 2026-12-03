@@ -1,0 +1,284 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 28px;
+  background: $color-bg-page;
+}
+
+.header {
+  padding: 14px 20px 8px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(46, 74, 58, 0.24);
+  flex-shrink: 0;
+}
+
+.avatarText {
+  font-family: $font-serif;
+  font-size: 22px;
+  color: $color-text-inverse;
+}
+
+.profileInfo {
+  flex: 1;
+  min-width: 0;
+  margin-left: 14px;
+}
+
+.nickname {
+  display: block;
+  font-family: $font-serif;
+  font-size: 21px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: 0.5px;
+}
+
+.profileSub {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: $color-text-tertiary;
+}
+
+.editBtn {
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+  padding: 6px 14px;
+  flex-shrink: 0;
+}
+
+.editBtnText {
+  font-size: 11px;
+  color: $color-text-secondary;
+  letter-spacing: 1px;
+}
+
+.familyCard {
+  position: relative;
+  overflow: hidden;
+  margin-top: 18px;
+  padding: 18px 18px 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2e4a3a 0%, #1b2f24 100%);
+  box-shadow: 0 10px 26px rgba(27, 47, 36, 0.28);
+}
+
+.familyGlow {
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 154, 52, 0.35), rgba(217, 154, 52, 0));
+}
+
+.familyTop {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.familyEyebrow {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: rgba(247, 242, 231, 0.5);
+}
+
+.familyName {
+  display: block;
+  margin-top: 6px;
+  font-family: $font-serif;
+  font-size: 19px;
+  font-weight: $font-weight-bold;
+  color: $color-text-inverse;
+  letter-spacing: 1px;
+}
+
+.memberStack {
+  display: flex;
+  align-items: center;
+}
+
+.memberChip {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(247, 242, 231, 0.16);
+  border: 1px solid rgba(247, 242, 231, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -8px;
+}
+
+.memberChipText {
+  font-size: 11px;
+  color: $color-text-inverse;
+}
+
+.memberCount {
+  margin-left: 8px;
+  font-size: 10px;
+  color: rgba(247, 242, 231, 0.7);
+}
+
+.familyBottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(247, 242, 231, 0.14);
+}
+
+.inviteLabel {
+  font-size: 10px;
+  color: rgba(247, 242, 231, 0.55);
+}
+
+.inviteCode {
+  margin-left: 10px;
+  font-size: 14px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 3px;
+  color: $color-amber;
+}
+
+.copyText {
+  margin-left: auto;
+  font-size: 9px;
+  color: rgba(247, 242, 231, 0.5);
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+  padding: 14px 6px;
+  background: $color-bg-card;
+  border-radius: 16px;
+  box-shadow: $shadow-soft;
+}
+
+.statItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statValue {
+  font-family: $font-serif;
+  font-size: 19px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.statLabel {
+  margin-top: 3px;
+  font-size: 9px;
+  color: $color-text-tertiary;
+}
+
+.statDivider {
+  width: 1px;
+  height: 24px;
+  background: $color-divider;
+}
+
+.group {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.groupTitle {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: $color-text-tertiary;
+}
+
+.groupCard {
+  background: $color-bg-card;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid $color-line-soft;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.rowPressed {
+  background: $color-bg-hover;
+}
+
+.rowIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: $color-primary-soft;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.rowIconText {
+  font-size: 14px;
+}
+
+.rowLabel {
+  flex: 1;
+  font-size: 13px;
+  color: $color-text-primary;
+  letter-spacing: 0.5px;
+}
+
+.rowValue {
+  font-size: 11px;
+  color: $color-text-tertiary;
+  margin-right: 6px;
+}
+
+.chevron {
+  font-size: 15px;
+  color: $color-text-placeholder;
+  line-height: 1;
+}
+
+.footer {
+  display: block;
+  margin-top: 26px;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: $color-text-placeholder;
+}

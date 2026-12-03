@@ -1,0 +1,77 @@
+@use '@/styles/variables.scss' as *;
+
+.wrap {
+  flex-shrink: 0;
+  background: $color-bg-page;
+
+  &.dark {
+    background: $color-primary;
+  }
+}
+
+.bar {
+  height: 44px;
+  padding: 0 $spacing-md;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.side {
+  width: 72px;
+  display: flex;
+  align-items: center;
+
+  &.right {
+    justify-content: flex-end;
+  }
+}
+
+.back {
+  width: 34px;
+  height: 34px;
+  margin-left: -6px;
+  border-radius: $radius-pill;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.pressed {
+    background: rgba(22, 36, 28, 0.08);
+  }
+}
+
+.arrow {
+  font-size: 30px;
+  line-height: 1;
+  color: $color-text-primary;
+  margin-top: -4px;
+}
+
+.dark .arrow {
+  color: $color-text-inverse;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-family: $font-serif;
+  font-size: 17px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: 1px;
+}
+
+.dark .title {
+  color: $color-text-inverse;
+}
+
+.action {
+  font-size: 13px;
+  color: $color-text-secondary;
+  padding: 6px 2px;
+}
+
+.dark .action {
+  color: rgba(247, 242, 231, 0.78);
+}

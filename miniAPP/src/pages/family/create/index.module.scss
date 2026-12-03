@@ -1,0 +1,173 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 30px;
+}
+
+.hero {
+  padding: 22px 24px 0;
+}
+
+.eyebrow {
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: $color-accent;
+}
+
+.title {
+  display: block;
+  margin-top: 10px;
+  font-family: $font-serif;
+  font-size: 28px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+}
+
+.desc {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.9;
+  color: $color-text-tertiary;
+}
+
+.preview {
+  margin: 22px 22px 0;
+  padding: 24px;
+  border-radius: 20px;
+  background: $color-bg-card;
+  box-shadow: $shadow-soft;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.previewAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(46, 74, 58, 0.24);
+}
+
+.previewAvatarText {
+  font-family: $font-serif;
+  font-size: 26px;
+  color: $color-text-inverse;
+}
+
+.previewName {
+  margin-top: 12px;
+  font-family: $font-serif;
+  font-size: 18px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: 1px;
+}
+
+.previewSub {
+  margin-top: 6px;
+  font-size: 10px;
+  color: $color-text-placeholder;
+}
+
+.form {
+  padding: 6px 22px 0;
+}
+
+.field {
+  margin-top: 18px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: $color-text-secondary;
+}
+
+.input {
+  height: 46px;
+  padding: 0 14px;
+  background: $color-bg-card;
+  border: 1px solid $color-line-soft;
+  border-radius: 12px;
+  font-size: 13px;
+  color: $color-text-primary;
+}
+
+.placeholder {
+  color: $color-text-placeholder;
+  font-size: 12px;
+}
+
+.avatarRow {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.avatarOpt {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid $color-line-soft;
+  background: $color-bg-card;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 10px 10px 0;
+}
+
+.avatarOn {
+  border-color: $color-primary;
+  background: $color-primary-soft;
+}
+
+.avatarOptText {
+  font-family: $font-serif;
+  font-size: 18px;
+  color: $color-text-primary;
+}
+
+.footer {
+  padding: 26px 22px 0;
+}
+
+.primaryBtn {
+  height: 50px;
+  border-radius: 14px;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(46, 74, 58, 0.24);
+
+  &.busy {
+    opacity: 0.6;
+  }
+}
+
+.pressed {
+  opacity: 0.88;
+}
+
+.primaryText {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: $color-text-inverse;
+}
+
+.hint {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 10px;
+  color: $color-text-placeholder;
+}

@@ -1,0 +1,137 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 30px;
+}
+
+.header {
+  padding: 16px 22px 6px;
+}
+
+.heading {
+  display: block;
+  font-family: $font-serif;
+  font-size: 26px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+}
+
+.desc {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.8;
+  color: $color-text-tertiary;
+}
+
+.list {
+  padding: 12px 20px 0;
+}
+
+.card {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: $shadow-soft;
+}
+
+.cover {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.coverFallback {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #43604c, #1b2f24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coverChar {
+  font-family: $font-serif;
+  font-size: 26px;
+  color: $color-text-inverse;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-family: $font-serif;
+  font-size: 16px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: 0.5px;
+}
+
+.badge {
+  margin-left: 8px;
+  font-size: 8px;
+  color: $color-primary;
+  background: $color-primary-soft;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.badgeDraft {
+  color: $color-amber;
+  background: $color-amber-soft;
+}
+
+.meta {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: $color-text-tertiary;
+}
+
+.ops {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+}
+
+.op {
+  font-size: 10px;
+  color: $color-text-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+  padding: 4px 12px;
+  margin-right: 8px;
+}
+
+.opDanger {
+  color: $color-accent;
+  border-color: rgba(207, 70, 41, 0.32);
+}
+
+.loading {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.loadingText {
+  font-size: 11px;
+  color: $color-text-placeholder;
+}

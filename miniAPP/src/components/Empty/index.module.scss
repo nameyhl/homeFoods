@@ -1,0 +1,57 @@
+@use '@/styles/variables.scss' as *;
+
+.wrap {
+  padding: 56px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.plate {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: $color-bg-card;
+  border: 1px dashed $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.icon {
+  font-size: 34px;
+}
+
+.title {
+  font-family: $font-serif;
+  font-size: 16px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.desc {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: $color-text-tertiary;
+  text-align: center;
+  max-width: 260px;
+}
+
+.action {
+  margin-top: 20px;
+  padding: 10px 22px;
+  border-radius: $radius-pill;
+  background: $color-primary;
+
+  &.pressed {
+    opacity: 0.88;
+  }
+}
+
+.actionText {
+  font-size: 13px;
+  color: $color-text-inverse;
+  letter-spacing: 1px;
+}

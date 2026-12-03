@@ -1,0 +1,176 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 28px;
+  background: $color-bg-page;
+}
+
+.header {
+  padding: 14px 20px 12px;
+}
+
+.eyebrowRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: $color-text-tertiary;
+}
+
+.hint {
+  font-size: 9px;
+  color: $color-text-placeholder;
+}
+
+.heading {
+  display: block;
+  margin-top: 10px;
+  font-family: $font-serif;
+  font-size: 27px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+}
+
+.desc {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: $color-text-tertiary;
+}
+
+.addRow {
+  display: flex;
+  align-items: center;
+  margin-top: 18px;
+  background: $color-bg-card;
+  border-radius: 16px;
+  border: 1px solid $color-line-soft;
+  padding: 6px 6px 6px 14px;
+}
+
+.input {
+  flex: 1;
+  height: 38px;
+  font-size: 13px;
+  color: $color-text-primary;
+}
+
+.placeholder {
+  color: $color-text-placeholder;
+  font-size: 12px;
+}
+
+.addBtn {
+  background: $color-primary;
+  border-radius: 12px;
+  padding: 10px 16px;
+
+  &.addBtnBusy {
+    opacity: 0.6;
+  }
+
+  &.pressed {
+    opacity: 0.88;
+  }
+}
+
+.addBtnText {
+  font-size: 12px;
+  color: $color-text-inverse;
+  letter-spacing: 1px;
+}
+
+.suggestRow {
+  margin-top: 14px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+
+.suggestLabel {
+  font-size: 10px;
+  color: $color-text-placeholder;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.suggestChip {
+  display: inline-block;
+  font-size: 11px;
+  color: $color-text-secondary;
+  background: $color-bg-card;
+  border: 1px solid $color-line-soft;
+  border-radius: $radius-pill;
+  padding: 5px 12px;
+  margin-right: 8px;
+}
+
+.listWrap {
+  padding: 4px 20px 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  background: $color-bg-card;
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  box-shadow: $shadow-soft;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $color-amber;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.itemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemName {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: $color-text-primary;
+  letter-spacing: 0.5px;
+}
+
+.itemMeta {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: $color-text-tertiary;
+}
+
+.removeBtn {
+  font-size: 10px;
+  color: $color-text-tertiary;
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+  padding: 5px 10px;
+  flex-shrink: 0;
+}
+
+.loading {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.loadingText {
+  font-size: 11px;
+  color: $color-text-placeholder;
+}

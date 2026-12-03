@@ -1,0 +1,218 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 30px;
+}
+
+.header {
+  padding: 16px 22px 4px;
+}
+
+.heading {
+  display: block;
+  font-family: $font-serif;
+  font-size: 26px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+}
+
+.desc {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: $color-text-tertiary;
+}
+
+.createCard {
+  margin: 16px 20px 0;
+  padding: 14px;
+  background: $color-bg-card;
+  border-radius: 16px;
+  box-shadow: $shadow-soft;
+}
+
+.iconRow {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.iconOpt {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  margin-right: 6px;
+}
+
+.iconOn {
+  border-color: $color-primary;
+  background: $color-primary-soft;
+}
+
+.createRow {
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  height: 40px;
+  padding: 0 12px;
+  background: $color-bg-paper;
+  border-radius: 10px;
+  font-size: 12px;
+  color: $color-text-primary;
+}
+
+.placeholder {
+  color: $color-text-placeholder;
+  font-size: 11px;
+}
+
+.addBtn {
+  margin-left: 10px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.busy {
+    opacity: 0.6;
+  }
+}
+
+.addText {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: $color-text-inverse;
+}
+
+.pressed {
+  opacity: 0.85;
+}
+
+.notice {
+  margin: 16px 20px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: $color-amber-soft;
+}
+
+.noticeText {
+  font-size: 10px;
+  color: $color-amber;
+}
+
+.list {
+  margin: 16px 20px 0;
+  background: $color-bg-card;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 13px 14px;
+  border-bottom: 1px solid $color-line-soft;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.itemIcon {
+  width: 30px;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.itemMain {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.itemName {
+  font-size: 13px;
+  color: $color-text-primary;
+  letter-spacing: 0.5px;
+}
+
+.itemCount {
+  margin-left: 8px;
+  font-size: 9px;
+  color: $color-text-placeholder;
+}
+
+.editInput {
+  flex: 1;
+  height: 34px;
+  padding: 0 10px;
+  margin-right: 8px;
+  background: $color-bg-paper;
+  border: 1px solid $color-primary;
+  border-radius: 8px;
+  font-size: 12px;
+  color: $color-text-primary;
+}
+
+.ops {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.op {
+  width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  border-radius: 8px;
+  border: 1px solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: $color-text-secondary;
+}
+
+.opDisabled {
+  opacity: 0.35;
+}
+
+.opDanger {
+  color: $color-accent;
+  border-color: rgba(207, 70, 41, 0.3);
+}
+
+.loading {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.loadingText {
+  font-size: 11px;
+  color: $color-text-placeholder;
+}
+
+.footTip {
+  display: block;
+  margin: 16px 24px 0;
+  font-size: 10px;
+  line-height: 1.8;
+  color: $color-text-placeholder;
+}

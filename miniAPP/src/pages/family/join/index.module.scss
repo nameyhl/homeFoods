@@ -1,0 +1,114 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 30px;
+}
+
+.hero {
+  padding: 22px 24px 0;
+}
+
+.eyebrow {
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: $color-accent;
+}
+
+.title {
+  display: block;
+  margin-top: 10px;
+  font-family: $font-serif;
+  font-size: 27px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+}
+
+.desc {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.9;
+  color: $color-text-tertiary;
+}
+
+.card {
+  margin: 26px 22px 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: $color-bg-card;
+  box-shadow: $shadow-soft;
+}
+
+.label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: $color-text-tertiary;
+}
+
+.codeInput {
+  height: 54px;
+  margin-top: 12px;
+  padding: 0 16px;
+  background: $color-bg-paper;
+  border: 1px solid $color-line-soft;
+  border-radius: 12px;
+  font-family: $font-serif;
+  font-size: 22px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 8px;
+  color: $color-text-primary;
+}
+
+.placeholder {
+  font-family: $font-sans;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: $color-text-placeholder;
+}
+
+.tip {
+  display: block;
+  margin-top: 10px;
+  font-size: 9px;
+  color: $color-text-placeholder;
+}
+
+.footer {
+  padding: 28px 22px 0;
+}
+
+.primaryBtn {
+  height: 50px;
+  border-radius: 14px;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(46, 74, 58, 0.24);
+
+  &.busy {
+    opacity: 0.6;
+  }
+}
+
+.pressed {
+  opacity: 0.88;
+}
+
+.primaryText {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: $color-text-inverse;
+}
+
+.hint {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 10px;
+  color: $color-text-placeholder;
+}

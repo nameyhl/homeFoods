@@ -1,0 +1,87 @@
+// ========== 品牌色板（墨绿 × 米纸 × 番茄红） ==========
+$color-primary: #2e4a3a;
+$color-primary-light: #43604c;
+$color-primary-dark: #1b2f24;
+$color-primary-soft: #e4ebe4;
+
+$color-accent: #cf4629;
+$color-accent-light: #e0684c;
+$color-accent-soft: #f7e5de;
+
+$color-amber: #d99a34;
+$color-amber-soft: #f6ead4;
+
+// 功能色
+$color-success: #3f7a56;
+$color-warning: #d99a34;
+$color-error: #cf4629;
+$color-info: #5b7a86;
+
+// 背景
+$color-bg-page: #f7f2e7;
+$color-bg-card: #fffcf5;
+$color-bg-paper: #fbf7ef;
+$color-bg-hover: #f1ebdd;
+$color-bg-mask: rgba(22, 36, 28, 0.45);
+$color-bg-white: #ffffff;
+
+// 文字
+$color-text-primary: #16241c;
+$color-text-secondary: rgba(22, 36, 28, 0.66);
+$color-text-tertiary: rgba(22, 36, 28, 0.46);
+$color-text-placeholder: rgba(22, 36, 28, 0.32);
+$color-text-white: #ffffff;
+$color-text-inverse: #f7f2e7;
+
+// 边框 / 分割线
+$color-border: rgba(22, 36, 28, 0.12);
+$color-divider: rgba(22, 36, 28, 0.08);
+$color-line-soft: rgba(22, 36, 28, 0.06);
+
+// 字体
+$font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+$font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+// 字号
+$font-size-xs: 20rpx;
+$font-size-sm: 24rpx;
+$font-size-base: 28rpx;
+$font-size-md: 30rpx;
+$font-size-lg: 34rpx;
+$font-size-xl: 40rpx;
+$font-size-xxl: 52rpx;
+
+// 字重
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+// 间距
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 40rpx;
+$spacing-xxl: 56rpx;
+
+// 圆角
+$radius-sm: 12rpx;
+$radius-md: 20rpx;
+$radius-lg: 28rpx;
+$radius-xl: 36rpx;
+$radius-button: 20rpx;
+$radius-pill: 999rpx;
+
+// 阴影
+$shadow-card: 0 8rpx 32rpx rgba(22, 36, 28, 0.06);
+$shadow-float: 0 12rpx 40rpx rgba(22, 36, 28, 0.18);
+$shadow-soft: 0 4rpx 16rpx rgba(22, 36, 28, 0.05);
+
+// 行高
+$line-height-tight: 1.25;
+$line-height-base: 1.5;
+$line-height-loose: 1.75;
+
+// 过渡
+$transition-fast: 0.15s ease;
+$transition-base: 0.22s ease;

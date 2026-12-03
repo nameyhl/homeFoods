@@ -1,0 +1,6 @@
+@forward './theme.scss';
+@use './theme.scss' as *;
+
+$page-padding: $spacing-xl;
+$page-max-width: 750px;
+$safe-area-bottom: env(safe-area-inset-bottom);

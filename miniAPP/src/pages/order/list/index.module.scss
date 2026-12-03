@@ -1,0 +1,157 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 30px;
+}
+
+.header {
+  padding: 16px 22px 4px;
+}
+
+.heading {
+  display: block;
+  font-family: $font-serif;
+  font-size: 26px;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1px;
+  color: $color-text-primary;
+}
+
+.desc {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: $color-text-tertiary;
+}
+
+.list {
+  padding: 8px 20px 0;
+}
+
+.date {
+  display: block;
+  margin: 16px 2px 8px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: $color-text-tertiary;
+}
+
+.card {
+  background: $color-bg-card;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: $shadow-soft;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.time {
+  font-family: $font-serif;
+  font-size: 14px;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.status {
+  font-size: 9px;
+  border-radius: $radius-pill;
+  padding: 3px 10px;
+}
+
+.pending {
+  color: $color-amber;
+  background: $color-amber-soft;
+}
+
+.cooking {
+  color: $color-accent;
+  background: $color-accent-soft;
+}
+
+.done {
+  color: $color-primary;
+  background: $color-primary-soft;
+}
+
+.cancelled {
+  color: $color-text-placeholder;
+  background: $color-bg-hover;
+}
+
+.dishes {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.dish {
+  font-family: $font-serif;
+  font-size: 15px;
+  color: $color-text-primary;
+  letter-spacing: 0.5px;
+  margin-right: 6px;
+
+  &::after {
+    content: '、';
+    color: $color-text-placeholder;
+  }
+
+  &:last-child::after {
+    content: '';
+  }
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid $color-line-soft;
+}
+
+.by {
+  font-size: 10px;
+  color: $color-text-tertiary;
+}
+
+.btn {
+  border: 1px solid $color-primary;
+  border-radius: $radius-pill;
+  padding: 5px 14px;
+}
+
+.btnGhost {
+  border-color: $color-border;
+}
+
+.btnText {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: $color-primary;
+}
+
+.btnGhostText {
+  color: $color-text-secondary;
+}
+
+.pressed {
+  opacity: 0.82;
+}
+
+.loading {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.loadingText {
+  font-size: 11px;
+  color: $color-text-placeholder;
+}
