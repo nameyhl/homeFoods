@@ -4,6 +4,21 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
 const db = cloud.database()
 
+let initPromise = null
+function ensureCollections() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      if (typeof db.createCollection !== 'function') return
+      await Promise.all(
+        COLLECTIONS.map((name) =>
+          db.createCollection(name).catch(() => null)
+        )
+      )
+    })()
+  }
+  return initPromise
+}
+
 class ApiError extends Error {}
 const fail = (message) => {
   throw new ApiError(message)
@@ -21,13 +36,24 @@ const GROUP_RULES = [
 ]
 
 const DEFAULT_CATEGORIES = [
-  ['热菜', '🍲'],
-  ['凉菜', '🥗'],
-  ['汤羹', '🥣'],
+  ['荤菜', '🍖'],
+  ['素菜', '🥬'],
+  ['汤羹', '🍲'],
   ['主食', '🍚'],
-  ['孩子爱吃', '🍗'],
-  ['饮品', '🥤'],
+  ['凉菜', '🥗'],
+  ['早餐', '🥣'],
   ['未分类', '📦']
+]
+
+const COLLECTIONS = [
+  'users',
+  'families',
+  'members',
+  'categories',
+  'dishes',
+  'orders',
+  'pantry_items',
+  'shopping_lists'
 ]
 
 const INGREDIENT_LIB = [
@@ -75,7 +101,6 @@ const INGREDIENT_LIB = [
   ['蚝油', '调味'],
   ['白糖', '调味'],
   ['盐', '调味'],
-  ['蚝油', '调味'],
   ['豆瓣酱', '调味'],
   ['葱', '蔬菜'],
   ['姜', '蔬菜'],
@@ -176,7 +201,7 @@ async function getAll(collection, where = {}) {
 async function createUser(openid) {
   const data = {
     openid,
-    nickname: `家人${openid.slice(-4)}`,
+    nickname: `家人${Math.floor(1000 + Math.random() * 9000)}`,
     avatar: '',
     createTime: nowFull()
   }
@@ -310,18 +335,12 @@ async function route({ action, payload, familyId, user }) {
     }
 
     case 'auth.updateProfile': {
-      const data = {}
       const nickname = str('nickname').trim()
-      const avatar = str('avatar').trim()
-      if (nickname) data.nickname = nickname
-      if (avatar) data.avatar = avatar
-      if (Object.keys(data).length) {
-        await db.collection('users').doc(user._id).update({ data })
-        await db
-          .collection('members')
-          .where({ userId: user._id })
-          .update({ data: { nickname: data.nickname || user.nickname, avatar: avatar || user.avatar } })
-      }
+      if (!nickname) fail('昵称不能为空')
+      const avatar = str('avatar').trim() || nickname.slice(0, 1)
+      const data = { nickname, avatar }
+      await db.collection('users').doc(user._id).update({ data })
+      await db.collection('members').where({ userId: user._id }).update({ data })
       return mapId({ ...user, ...data })
     }
 
@@ -335,18 +354,18 @@ async function route({ action, payload, familyId, user }) {
       const family = await getById('families', fid)
       if (!family) fail('家庭不存在')
       const memberList = await getAll('members', { familyId: fid })
-      const dishCountRes = await db
-        .collection('dishes')
-        .where({ familyId: fid, status: 1 })
-        .count()
+      const dishList = await getAll('dishes', { familyId: fid })
       const members = memberList
-        .sort((a, b) => String(a.joinedAt).localeCompare(String(b.joinedAt)))
+        .sort((a, b) => {
+          if (a.role !== b.role) return a.role === 'admin' ? -1 : 1
+          return String(a.joinedAt).localeCompare(String(b.joinedAt))
+        })
         .map((item) => mapId(item))
       return {
         family: mapId(family),
         members,
         myRole: member.role,
-        dishCount: dishCountRes.total
+        dishCount: dishList.filter((dish) => dish.status !== 2).length
       }
     }
 
@@ -364,17 +383,18 @@ async function route({ action, payload, familyId, user }) {
       const family = await getOne('families', { inviteCode })
       if (!family) fail('邀请码不对，再找家人确认一下')
       const exists = await getOne('members', { familyId: family._id, userId: user._id })
-      if (exists) fail('你已经是这个家庭的成员了')
-      await db.collection('members').add({
-        data: {
-          familyId: family._id,
-          userId: user._id,
-          nickname: user.nickname,
-          avatar: user.avatar || '',
-          role: 'member',
-          joinedAt: nowFull()
-        }
-      })
+      if (!exists) {
+        await db.collection('members').add({
+          data: {
+            familyId: family._id,
+            userId: user._id,
+            nickname: user.nickname,
+            avatar: user.avatar || '',
+            role: 'member',
+            joinedAt: nowFull()
+          }
+        })
+      }
       const families = await familiesOf(user._id)
       return { family: mapId(family), families }
     }
@@ -397,6 +417,39 @@ async function route({ action, payload, familyId, user }) {
       const inviteCode = Math.random().toString(36).slice(2, 8).toUpperCase()
       await db.collection('families').doc(fid).update({ data: { inviteCode } })
       return mapId(await getById('families', fid))
+    }
+
+    case 'family.invite': {
+      await requireMember(fid, user._id)
+      const family = await getById('families', fid)
+      if (!family) fail('家庭不存在')
+      const query = `inviteCode=${family.inviteCode}&familyName=${encodeURIComponent(family.name)}`
+      let url = ''
+      for (const version of ['release', 'trial']) {
+        if (url) break
+        try {
+          const res = await cloud.openapi.urllink.generate({
+            path: 'pages/index/index',
+            query,
+            env_version: version
+          })
+          url = res.urlLink || res.url_link || ''
+        } catch (error) {
+          url = ''
+        }
+      }
+      for (const version of ['release', 'trial']) {
+        if (url) break
+        try {
+          const res = await cloud.openapi.urlscheme.generate({
+            jumpWxa: { path: 'pages/index/index', query, env_version: version }
+          })
+          url = res.scheme || ''
+        } catch (error) {
+          url = ''
+        }
+      }
+      return { inviteCode: family.inviteCode, familyName: family.name, url }
     }
 
     case 'family.removeMember': {
@@ -450,7 +503,7 @@ async function route({ action, payload, familyId, user }) {
       const data = {
         familyId: fid,
         name,
-        icon: str('icon') || '🍽️',
+        icon: str('icon') || '🍽',
         sort: maxSort + 1
       }
       const res = await db.collection('categories').add({ data })
@@ -520,11 +573,11 @@ async function route({ action, payload, familyId, user }) {
       const keyword = str('keyword').trim()
       const mine = bool('mine')
       const conditions = { familyId: fid }
-      if (categoryId && categoryId !== '0') conditions.categoryId = categoryId
       if (mine) {
         conditions.creatorId = user._id
       } else {
         conditions.status = 1
+        if (categoryId && categoryId !== '0') conditions.categoryId = categoryId
       }
       let list = await getAll('dishes', conditions)
       if (mine) {
@@ -554,16 +607,30 @@ async function route({ action, payload, familyId, user }) {
       const categoryId = str('categoryId')
       const category = await getById('categories', categoryId)
       if (!category || category.familyId !== fid) fail('请选择分类')
+      const ingredients = (Array.isArray(payload.ingredients) ? payload.ingredients : [])
+        .map((row) => ({
+          name: String((row && row.name) || '').trim(),
+          amount: String((row && row.amount) || '').trim(),
+          isSeasoning: Boolean(row && row.isSeasoning),
+          optional: Boolean(row && row.optional)
+        }))
+        .filter((row) => row.name)
+      if (!ingredients.length) fail('至少添加一个食材')
+      const steps = (Array.isArray(payload.steps) ? payload.steps : [])
+        .map((row) => ({ text: String((row && row.text) || '').trim() }))
+        .filter((row) => row.text)
       const fields = {
         name,
         cover: str('cover'),
         categoryId,
-        intro: str('intro'),
-        tags: Array.isArray(payload.tags) ? payload.tags : [],
+        intro: str('intro').trim(),
+        tags: Array.isArray(payload.tags)
+          ? payload.tags.map((tag) => String(tag).trim()).filter(Boolean)
+          : [],
         cookTime: num('cookTime') || 20,
         status: num('status') === 0 ? 0 : 1,
-        ingredients: Array.isArray(payload.ingredients) ? payload.ingredients : [],
-        steps: Array.isArray(payload.steps) ? payload.steps : []
+        ingredients,
+        steps
       }
       if (id) {
         const target = await getById('dishes', id)
@@ -595,20 +662,25 @@ async function route({ action, payload, familyId, user }) {
     }
 
     case 'ingredient.suggest': {
+      await requireMember(fid, user._id)
       const keyword = str('keyword').trim()
+      const dishes = await getAll('dishes', { familyId: fid })
       const pantry = await getAll('pantry_items', { familyId: fid })
-      const names = []
-      INGREDIENT_LIB.forEach(([name, groupName]) => {
-        if (!keyword || name.indexOf(keyword) !== -1) names.push({ name, groupName })
+      const result = []
+      const push = (rawName, groupName) => {
+        const name = String(rawName || '').trim()
+        if (!name) return
+        if (keyword && name.indexOf(keyword) === -1) return
+        if (result.some((item) => item.name === name)) return
+        result.push({ name, groupName: groupName || guessGroup(name) })
+      }
+      dishes.forEach((dish) => {
+        if (dish.status === 2) return
+        ;(dish.ingredients || []).forEach((ing) => push(ing.name))
       })
-      pantry.forEach((item) => {
-        if (!names.some((entry) => entry.name === item.name)) {
-          if (!keyword || item.name.indexOf(keyword) !== -1) {
-            names.push({ name: item.name, groupName: item.groupName })
-          }
-        }
-      })
-      return names.slice(0, 20)
+      pantry.forEach((item) => push(item.name, item.groupName))
+      INGREDIENT_LIB.forEach(([name, groupName]) => push(name, groupName))
+      return result.slice(0, 20)
     }
 
     // ---------- 食材库 ----------
@@ -627,9 +699,9 @@ async function route({ action, payload, familyId, user }) {
     case 'pantry.add': {
       await requireMember(fid, user._id)
       const name = str('name').trim()
-      if (!name) fail('请填写食材名称')
+      if (!name) fail('请输入食材名称')
       const exists = await getOne('pantry_items', { familyId: fid, name })
-      if (exists) return mapId(exists)
+      if (exists) fail('食材库里已经有啦')
       const data = {
         familyId: fid,
         name,
@@ -649,10 +721,7 @@ async function route({ action, payload, familyId, user }) {
         const name = String(raw).trim()
         if (!name) continue
         const exists = await getOne('pantry_items', { familyId: fid, name })
-        if (exists) {
-          result.push(mapId(exists))
-          continue
-        }
+        if (exists) continue
         const data = {
           familyId: fid,
           name,
@@ -678,9 +747,9 @@ async function route({ action, payload, familyId, user }) {
     case 'order.today': {
       await requireMember(fid, user._id)
       const today = todayStr()
-      const orders = (await getAll('orders', { familyId: fid, date: today })).filter(
-        (order) => order.status !== 'cancelled'
-      )
+      const orders = (await getAll('orders', { familyId: fid, date: today }))
+        .filter((order) => order.status !== 'cancelled')
+        .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)))
       const map = {}
       const items = []
       orders.forEach((order) => {
@@ -699,7 +768,7 @@ async function route({ action, payload, familyId, user }) {
           if (!entry.eaterNames.includes(order.requesterName)) {
             entry.eaterNames.push(order.requesterName)
           }
-          entry.orderIds.push(order._id)
+          if (entry.orderIds.indexOf(order._id) === -1) entry.orderIds.push(order._id)
         })
       })
       const list = await getOne('shopping_lists', { familyId: fid, listDate: today })
@@ -808,7 +877,9 @@ async function route({ action, payload, familyId, user }) {
       await requireMember(fid, user._id)
       const orderIds = Array.isArray(payload.orderIds) ? payload.orderIds : []
       const allOrders = await getAll('orders', { familyId: fid })
-      const orders = allOrders.filter((order) => orderIds.indexOf(order._id) !== -1)
+      const orders = allOrders.filter(
+        (order) => orderIds.indexOf(order._id) !== -1 && order.status !== 'cancelled'
+      )
       if (!orders.length) fail('今天还没有点菜，先去点几道吧')
       const dishIds = unique(
         orders.reduce((acc, order) => acc.concat(order.items.map((item) => item.dishId)), [])
@@ -964,6 +1035,7 @@ async function route({ action, payload, familyId, user }) {
 exports.main = async (event = {}) => {
   try {
     const context = cloud.getWXContext()
+    await ensureCollections()
     const user = await ensureUser(context.OPENID)
     const data = await route({
       action: event.action || '',
@@ -975,6 +1047,10 @@ exports.main = async (event = {}) => {
   } catch (error) {
     if (error instanceof ApiError) {
       return { code: 1, message: error.message, data: null }
+    }
+    const raw = String((error && (error.errMsg || error.message)) || '')
+    if ((error && error.errCode === -502005) || raw.indexOf('collection not exists') !== -1) {
+      return { code: 1, message: '数据库集合还没准备好，请稍后再试', data: null }
     }
     console.error('[api] unexpected error', error)
     return { code: 1, message: '服务开小差了，请稍后重试', data: null }

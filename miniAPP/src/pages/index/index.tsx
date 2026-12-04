@@ -1,20 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Image, Input, ScrollView, Text, View } from '@tarojs/components'
-import Taro, { useDidShow } from '@tarojs/taro'
+import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro'
 import Empty from '@/components/Empty'
 import { api } from '@/services/api'
 import { hasLogin, useUserStore } from '@/store/user'
-import type { Category, Dish, TodayMenu } from '@/types'
+import type { Category, Dish } from '@/types'
 import { avatarText } from '@/utils/format'
 import styles from './index.module.scss'
+
+const PENDING_INVITE_KEY = 'fm_pending_invite'
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : '操作失败，请稍后再试'
 }
 
 export default function IndexPage() {
+  const router = useRouter()
   const user = useUserStore((state) => state.user)
   const families = useUserStore((state) => state.families)
+  const setLogin = useUserStore((state) => state.setLogin)
   const switchFamily = useUserStore((state) => state.switchFamily)
 
   const [ready, setReady] = useState(false)
@@ -26,17 +30,47 @@ export default function IndexPage() {
   const [todayCount, setTodayCount] = useState(0)
   const [familyName, setFamilyName] = useState('')
   const [familyAvatar, setFamilyAvatar] = useState('家')
+  const [inviteCode, setInviteCode] = useState('')
+  const [refreshTick, setRefreshTick] = useState(0)
+  const inviteRef = useRef('')
   const isH5 = process.env.TARO_ENV === 'h5'
   const statusBarHeight = isH5 ? 0 : Taro.getWindowInfo().statusBarHeight || 20
 
+  const readInvite = () => {
+    let code = String((router.params && router.params.inviteCode) || '')
+    let name = String((router.params && router.params.familyName) || '')
+    if (!code) {
+      const saved = Taro.getStorageSync(PENDING_INVITE_KEY)
+      if (saved && saved.code) {
+        code = saved.code
+        name = saved.name || ''
+      }
+    }
+    let familyNameText = ''
+    try {
+      familyNameText = name ? decodeURIComponent(name) : ''
+    } catch (e) {
+      familyNameText = name
+    }
+    return { code: code.trim().toUpperCase(), name: familyNameText }
+  }
+
   useDidShow(() => {
     if (!hasLogin()) {
+      const pending = readInvite()
+      if (pending.code) Taro.setStorageSync(PENDING_INVITE_KEY, pending)
       Taro.reLaunch({ url: '/pages/login/index' })
       return
     }
     setReady(true)
     void loadHeader()
+    void handleInvite()
   })
+
+  useShareAppMessage(() => ({
+    title: `${familyName || '我的家'} 邀请你一起点菜`,
+    path: `/pages/index/index?inviteCode=${inviteCode}&familyName=${encodeURIComponent(familyName)}`
+  }))
 
   useEffect(() => {
     if (!ready) return
@@ -56,7 +90,7 @@ export default function IndexPage() {
     return () => {
       alive = false
     }
-  }, [ready, activeId, keyword])
+  }, [ready, activeId, keyword, refreshTick])
 
   const loadHeader = async () => {
     try {
@@ -67,12 +101,41 @@ export default function IndexPage() {
       ])
       setFamilyName(family.family.name)
       setFamilyAvatar(family.family.avatar)
+      setInviteCode(family.family.inviteCode)
       setCategories(cats)
       setTodayCount(menu.items.length)
     } catch (error) {
       Taro.showToast({ title: errorMessage(error), icon: 'none' })
     }
   }
+
+  const handleInvite = async () => {
+    const invite = readInvite()
+    if (!invite.code || inviteRef.current === invite.code) return
+    inviteRef.current = invite.code
+    Taro.removeStorageSync(PENDING_INVITE_KEY)
+    const modal = await Taro.showModal({
+      title: '家庭邀请',
+      content: invite.name
+        ? `「${invite.name}」邀请你加入家庭，加入后就能一起点菜了。`
+        : '有家人邀请你加入家庭，加入后就能一起点菜了。',
+      confirmText: '加入家庭',
+      cancelText: '暂不加入'
+    }).catch(() => null)
+    if (!modal || !modal.confirm) return
+    try {
+      const joined = await api.joinFamily(invite.code)
+      const current = useUserStore.getState().user
+      if (current) setLogin(current, joined.families, joined.family.id)
+      setFamilyName(joined.family.name)
+      Taro.showToast({ title: `已加入「${joined.family.name}」`, icon: 'none' })
+      setRefreshTick((tick) => tick + 1)
+      await loadHeader()
+    } catch (error) {
+      Taro.showToast({ title: errorMessage(error), icon: 'none' })
+    }
+  }
+
 
   const handleAdd = async (dish: Dish) => {
     try {
@@ -118,19 +181,14 @@ export default function IndexPage() {
             <Text className={styles.familyName}>{familyName || '我的家'}</Text>
             <Text className={styles.familySub}>{user ? user.nickname : ''} · 今晚吃什么</Text>
           </View>
-          <Text className={styles.switchText} onClick={handleSwitch}>
-            切换
-          </Text>
-          <View
-            className={styles.uploadBtn}
-            hoverClass={styles.pressed}
-            onClick={() => Taro.navigateTo({ url: '/pages/dish/edit/index' })}
-          >
-            <Text className={styles.uploadText}>＋ 传菜品</Text>
-          </View>
         </View>
 
-        <Text className={styles.heading}>今晚想吃什么？</Text>
+        <View className={styles.headingRow}>
+          <Text className={styles.heading}>今晚想吃什么？</Text>
+          <Text className={styles.switchText} onClick={handleSwitch}>
+            切换家庭
+          </Text>
+        </View>
 
         <View className={styles.search}>
           <Text className={styles.searchIcon}>⌕</Text>
@@ -165,7 +223,7 @@ export default function IndexPage() {
               className={`${styles.railItem} ${activeId === category.id ? styles.railActive : ''}`}
               onClick={() => setActiveId(category.id)}
             >
-              <Text className={styles.railIcon}>{category.icon}</Text>
+              <Text className={styles.railIcon}>{category.icon || category.name.slice(0, 1)}</Text>
               <Text className={styles.railText}>{category.name}</Text>
             </View>
           ))}
@@ -238,6 +296,14 @@ export default function IndexPage() {
           </View>
         </View>
       ) : null}
+
+      <View
+        className={styles.fab}
+        hoverClass={styles.fabPressed}
+        onClick={() => Taro.navigateTo({ url: '/pages/dish/edit/index' })}
+      >
+        <Text className={styles.fabText}>＋</Text>
+      </View>
     </View>
   )
 }

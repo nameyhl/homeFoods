@@ -68,6 +68,30 @@
   letter-spacing: 1px;
 }
 
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: 96px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 90;
+  padding: 11px 18px;
+  border-radius: $radius-pill;
+  background: linear-gradient(135deg, #2e4a3a, #1f3628);
+  box-shadow: 0 10px 24px rgba(31, 54, 40, 0.32);
+
+  &.fabPressed {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
+}
+
+.fabText {
+  font-size: 13px;
+  font-weight: $font-weight-bold;
+  color: $color-text-inverse;
+  letter-spacing: 0.5px;
+}
+
 .familyCard {
   position: relative;
   overflow: hidden;

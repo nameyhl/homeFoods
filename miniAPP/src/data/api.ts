@@ -334,6 +334,11 @@ export default function mockApi(data?: Payload): unknown {
       return family
     }
 
+    case 'family.invite': {
+      const family = getFamily(fid)
+      return { inviteCode: family.inviteCode, familyName: family.name, url: '' }
+    }
+
     case 'family.removeMember': {
       requireAdmin(fid)
       const memberId = str('memberId')

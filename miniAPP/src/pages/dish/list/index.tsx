@@ -60,7 +60,7 @@ export default function DishListPage() {
       <NavBar
         title="我的菜品"
         back
-        actionText="＋ 上传"
+        actionIcon="＋"
         onAction={() => Taro.navigateTo({ url: '/pages/dish/edit/index' })}
       />
 

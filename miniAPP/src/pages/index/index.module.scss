@@ -65,21 +65,10 @@
   padding: 6px 9px;
 }
 
-.uploadBtn {
-  margin-left: 8px;
-  background: rgba(46, 74, 58, 0.08);
-  border-radius: $radius-pill;
-  padding: 8px 12px;
-
-  &.pressed {
-    opacity: 0.7;
-  }
-}
-
-.uploadText {
-  font-size: 11px;
-  font-weight: 500;
-  color: $color-primary;
+.headingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .heading {
@@ -152,8 +141,17 @@
 }
 
 .railIcon {
-  font-size: 18px;
-  margin-bottom: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  color: $color-primary;
+  background: rgba(46, 74, 58, 0.08);
 }
 
 .railText {
@@ -165,6 +163,11 @@
 .railActive {
   background: $color-primary;
   box-shadow: 0 8px 18px rgba(46, 74, 58, 0.22);
+
+  & .railIcon {
+    background: rgba(247, 242, 231, 0.92);
+    color: $color-primary;
+  }
 
   & .railText {
     color: $color-text-inverse;
@@ -306,6 +309,35 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.fab {
+  position: fixed;
+  right: 18px;
+  bottom: 96px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 90;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2e4a3a, #1f3628);
+  box-shadow: 0 10px 24px rgba(31, 54, 40, 0.32);
+
+  &.fabPressed {
+    opacity: 0.85;
+    transform: scale(0.94);
+  }
+}
+
+.fabText {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: $font-weight-bold;
+  color: $color-text-inverse;
+  margin-top: -2px;
 }
 
 .floatLeft {

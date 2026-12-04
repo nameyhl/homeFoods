@@ -85,7 +85,7 @@ export default function ShoppingListPage() {
   const share = () => {
     if (!list) return
     const lines = list.items.map((item) => `${item.checked ? '✓' : '○'} ${item.name}`)
-    const text = `【今日采购清单】\n${lines.join('\n')}\n— 来自家宴`
+    const text = `【今日采购清单】\n${lines.join('\n')}\n— 来自一桌家宴`
     Taro.setClipboardData({ data: text })
       .then(() => Taro.showToast({ title: '清单已复制，去粘贴给家人', icon: 'none' }))
       .catch(() => undefined)

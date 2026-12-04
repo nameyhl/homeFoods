@@ -41,11 +41,18 @@ export default function FamilyManagePage() {
     }
   }
 
-  const copyCode = () => {
+  const copyCode = async () => {
     if (!family) return
-    Taro.setClipboardData({ data: family.inviteCode })
-      .then(() => Taro.showToast({ title: '邀请码已复制', icon: 'none' }))
-      .catch(() => undefined)
+    try {
+      const info = await api.getInviteLink()
+      const text =
+        info.url ||
+        `我在「一桌家宴」建了「${family.name}」，邀请码 ${family.inviteCode}，打开小程序后在「我的 → 用邀请码加入家庭」输入即可。`
+      await Taro.setClipboardData({ data: text })
+      Taro.showToast({ title: info.url ? '邀请链接已复制' : '邀请信息已复制', icon: 'none' })
+    } catch (error) {
+      Taro.showToast({ title: '复制失败，请稍后再试', icon: 'none' })
+    }
   }
 
   const resetCode = () => {
@@ -174,11 +181,11 @@ export default function FamilyManagePage() {
 
             <View className={styles.inviteBox} onClick={copyCode}>
               <View>
-                <Text className={styles.inviteLabel}>家庭邀请码</Text>
+                <Text className={styles.inviteLabel}>家庭邀请码 · 点击复制邀请链接</Text>
                 <Text className={styles.inviteCode}>{family.inviteCode}</Text>
               </View>
               <View className={styles.inviteOps}>
-                <Text className={styles.copyBtn}>复制</Text>
+                <Text className={styles.copyBtn}>复制链接</Text>
                 {role === 'admin' ? (
                   <Text className={styles.resetBtn} onClick={(event) => {
                     event.stopPropagation()

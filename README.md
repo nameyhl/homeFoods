@@ -1,4 +1,4 @@
-# 家宴 · 家庭点菜小程序
+# 一桌家宴 · 家庭点菜小程序
 
 一个以「家庭」为单位的私密菜谱库 + 点菜工具 + 采购清单工具。菜品只在家庭内可见，不做公开菜谱社区。
 
@@ -47,7 +47,7 @@
 - Sass（`*.module.scss`）、Zustand（登录态/家庭态）、dayjs
 - 编译目标：微信小程序（`weapp`），亦可编译 H5 / 支付宝 / 抖音
 
-**后端（backed/api）**
+**后端（miniAPP/backed/api）**
 
 - 微信云开发云函数（`wx-server-sdk`），单一入口 `backed/api/index.js`，通过 `action` 路由
 - 云数据库集合：`users`、`families`、`members`、`categories`、`dishes`、`orders`、`pantry_items`、`shopping_lists`
@@ -80,9 +80,9 @@
 │   │   ├── styles/             # 主题与变量
 │   │   └── types/              # 全局类型定义
 │   ├── dist/                   # 编译产物（被 .gitignore 忽略）
+│   ├── backed/
+│   │   └── api/                # 云函数「api」：全部业务接口
 │   └── project.config.json     # 微信开发者工具项目配置
-├── backed/
-│   └── api/                    # 云函数「api」：全部业务接口
 ├── prototype/index.html        # 交互原型（单文件 HTML）
 ├── 需求文档.md
 └── V1.0开发文档.md
@@ -129,9 +129,10 @@ npm run build:weapp
 ### 3. 云开发后端
 
 1. 在微信开发者工具中开通云开发，创建环境。
-2. 在云开发控制台创建上表中的 8 个集合。
-3. 右键 `backed/api` → 「上传并部署：云端安装依赖」。
+2. 右键 `miniAPP/backed/api` → 「上传并部署：云端安装依赖」。
+3. 集合会在云函数首次调用时自动创建（`users`、`families`、`members`、`categories`、`dishes`、`orders`、`pantry_items`、`shopping_lists`），也可以在云开发控制台手动建好。
 4. `miniAPP/src/app.tsx` 中 `Taro.cloud.init({ traceUser: true })` 默认使用当前环境；多环境时补充 `env` 参数。
+5. 菜品封面在保存前会先上传到云存储，数据库里存的是 `cloud://` 文件 ID；云存储权限保持默认「所有用户可读，仅创建者可写」即可。
 
 未配置云环境时，`weapp` 环境下登录/列表等接口会报错；此时可先用 H5 预览本地 mock：
 

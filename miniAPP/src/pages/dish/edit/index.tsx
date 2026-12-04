@@ -3,6 +3,7 @@ import { Image, Input, Text, Textarea, View } from '@tarojs/components'
 import Taro, { useDidShow, useRouter } from '@tarojs/taro'
 import NavBar from '@/components/NavBar'
 import { api } from '@/services/api'
+import { uploadImage } from '@/services/cloud'
 import type { Category, DishIngredient, DishStep } from '@/types'
 import styles from './index.module.scss'
 
@@ -43,6 +44,7 @@ export default function DishEditPage() {
   const [steps, setSteps] = useState<DishStep[]>([{ text: '' }])
   const [suggest, setSuggest] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
+  const [uploading, setUploading] = useState(false)
 
   useDidShow(() => {
     void init()
@@ -98,12 +100,24 @@ export default function DishEditPage() {
   const patchForm = (patch: Partial<FormState>) => setForm((prev) => ({ ...prev, ...patch }))
 
   const handleCover = async () => {
+    if (uploading) return
+    let path = ''
     try {
       const res = await Taro.chooseImage({ count: 1 })
-      const path = res.tempFilePaths && res.tempFilePaths[0]
-      if (path) patchForm({ cover: path })
+      path = (res.tempFilePaths && res.tempFilePaths[0]) || ''
     } catch (e) {
       // 用户取消选择
+      return
+    }
+    if (!path) return
+    setUploading(true)
+    try {
+      const fileID = await uploadImage(path)
+      patchForm({ cover: fileID })
+    } catch (error) {
+      Taro.showToast({ title: '图片上传失败，请重试', icon: 'none' })
+    } finally {
+      setUploading(false)
     }
   }
 
@@ -146,6 +160,10 @@ export default function DishEditPage() {
 
   const submit = async () => {
     if (saving) return
+    if (uploading) {
+      Taro.showToast({ title: '封面还在上传，稍等一下', icon: 'none' })
+      return
+    }
     if (!form.name.trim()) {
       Taro.showToast({ title: '请填写菜名', icon: 'none' })
       setStep(1)
@@ -249,8 +267,8 @@ export default function DishEditPage() {
                 <Image className={styles.uploadImg} src={form.cover} mode="aspectFill" />
               ) : (
                 <View className={styles.uploadEmpty}>
-                  <Text className={styles.uploadPlus}>＋</Text>
-                  <Text className={styles.uploadHint}>拍照 / 相册</Text>
+                  <Text className={styles.uploadPlus}>{uploading ? '…' : '＋'}</Text>
+                  <Text className={styles.uploadHint}>{uploading ? '上传中' : '拍照 / 相册'}</Text>
                 </View>
               )}
             </View>

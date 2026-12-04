@@ -1,4 +1,5 @@
 {
+  "appid": "wxc03e7a96435870bc",
   "miniprogramRoot": "dist/",
   "cloudfunctionRoot": "backed/",
   "description": "taro_template",

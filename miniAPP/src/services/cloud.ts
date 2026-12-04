@@ -26,3 +26,13 @@ export async function callFunction<T = unknown>(
   }
   return result.data
 }
+
+// 图片先用云存储托管，数据库里只存 fileID；非微信环境保持本地路径
+export async function uploadImage(tempPath: string, folder = 'dish'): Promise<string> {
+  if (!isWeapp || !Taro.cloud || typeof Taro.cloud.uploadFile !== 'function') return tempPath
+  const matched = /\.([a-zA-Z0-9]+)$/.exec(tempPath)
+  const ext = matched ? matched[1] : 'jpg'
+  const cloudPath = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`
+  const res = await Taro.cloud.uploadFile({ cloudPath, filePath: tempPath })
+  return res.fileID
+}

@@ -59,6 +59,8 @@ export const api = {
   updateFamily: (payload: { name?: string; avatar?: string }) =>
     call<Family>('family.update', payload),
   resetInviteCode: () => call<Family>('family.resetInviteCode'),
+  getInviteLink: () =>
+    call<{ inviteCode: string; familyName: string; url: string }>('family.invite'),
   removeMember: (memberId: string) => call<{ ok: boolean }>('family.removeMember', { memberId }),
   leaveFamily: () => call<{ families: FamilyBrief[] }>('family.leave'),
   switchFamily: (familyId: string) => call<{ familyId: string }>('family.switch', { familyId }),

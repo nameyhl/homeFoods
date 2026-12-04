@@ -66,12 +66,42 @@
   color: $color-text-inverse;
 }
 
-.action {
-  font-size: 13px;
-  color: $color-text-secondary;
-  padding: 6px 2px;
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: 96px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 90;
+  padding: 11px 18px;
+  border-radius: $radius-pill;
+  background: linear-gradient(135deg, #2e4a3a, #1f3628);
+  box-shadow: 0 10px 24px rgba(31, 54, 40, 0.32);
+
+  &.fabPressed {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
 }
 
-.dark .action {
-  color: rgba(247, 242, 231, 0.78);
+.fabRound {
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fabIcon {
+  font-size: 28px;
+  line-height: 1;
+  margin-top: -2px;
+}
+
+.fabText {
+  font-size: 13px;
+  font-weight: $font-weight-bold;
+  color: $color-text-inverse;
+  letter-spacing: 0.5px;
 }

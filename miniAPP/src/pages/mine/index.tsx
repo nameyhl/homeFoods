@@ -57,11 +57,18 @@ export default function MinePage() {
     }
   }
 
-  const copyInvite = () => {
+  const copyInvite = async () => {
     if (!family) return
-    Taro.setClipboardData({ data: family.inviteCode })
-      .then(() => Taro.showToast({ title: '邀请码已复制', icon: 'none' }))
-      .catch(() => undefined)
+    try {
+      const info = await api.getInviteLink()
+      const text =
+        info.url ||
+        `我在「一桌家宴」建了「${family.name}」，邀请码 ${family.inviteCode}，打开小程序后在「我的 → 用邀请码加入家庭」输入即可。`
+      await Taro.setClipboardData({ data: text })
+      Taro.showToast({ title: info.url ? '邀请链接已复制' : '邀请信息已复制', icon: 'none' })
+    } catch (error) {
+      Taro.showToast({ title: '复制失败，请稍后再试', icon: 'none' })
+    }
   }
 
   const handleSwitch = () => {
@@ -83,7 +90,7 @@ export default function MinePage() {
 
   const showAbout = () => {
     Taro.showModal({
-      title: '关于家宴',
+      title: '关于一桌家宴',
       content: '一个给家人共用的点菜本：传菜、点菜、生成采购清单，把日子过成饭香。',
       showCancel: false,
       confirmText: '知道了'
@@ -102,12 +109,6 @@ export default function MinePage() {
             <Text className={styles.profileSub}>
               {role === 'admin' ? '家庭管理员' : '家庭成员'} · 已入驻 {stats ? stats.familyDays : 1} 天
             </Text>
-          </View>
-          <View
-            className={styles.editBtn}
-            onClick={() => Taro.navigateTo({ url: '/pages/family/manage/index' })}
-          >
-            <Text className={styles.editBtnText}>家庭</Text>
           </View>
         </View>
 
@@ -197,6 +198,12 @@ export default function MinePage() {
             onClick={() => Taro.navigateTo({ url: '/pages/family/manage/index' })}
           />
           <Row
+            icon="🤝"
+            label="用邀请码加入家庭"
+            value="输入邀请码"
+            onClick={() => Taro.navigateTo({ url: '/pages/family/join/index' })}
+          />
+          <Row
             icon="💌"
             label="邀请家人"
             value={family ? family.inviteCode : ''}
@@ -219,11 +226,19 @@ export default function MinePage() {
 
       <View className={styles.group}>
         <View className={styles.groupCard}>
-          <Row icon="📖" label="关于家宴" value="V1.0" onClick={showAbout} />
+          <Row icon="📖" label="关于一桌家宴" value="V1.0" onClick={showAbout} />
         </View>
       </View>
 
-      <Text className={styles.footer}>家宴 V1.0 · 把日子过成饭香</Text>
+      <Text className={styles.footer}>一桌家宴 V1.0 · 把日子过成饭香</Text>
+
+      <View
+        className={styles.fab}
+        hoverClass={styles.fabPressed}
+        onClick={() => Taro.navigateTo({ url: '/pages/family/manage/index' })}
+      >
+        <Text className={styles.fabText}>家庭管理</Text>
+      </View>
     </View>
   )
 }

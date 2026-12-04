@@ -19,7 +19,7 @@ export default defineAppConfig({
     backgroundTextStyle: 'dark',
     backgroundColor: '#F7F2E7',
     navigationBarBackgroundColor: '#F7F2E7',
-    navigationBarTitleText: '家宴',
+    navigationBarTitleText: '一桌家宴',
     navigationBarTextStyle: 'black',
     navigationStyle: 'custom'
   },
